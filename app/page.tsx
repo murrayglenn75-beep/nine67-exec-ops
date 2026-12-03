@@ -25,7 +25,7 @@ interface RevenueCommitmentRow {
 const AT_RISK_REVENUE_STATUSES = new Set(["At Risk", "Verbal"]);
 
 export default async function Home() {
-  const supabase = createServerSupabaseClient();
+  const supabase = await createServerSupabaseClient();
 
   const [projectsRes, teamRes, clientsRes, revenueRes] = await Promise.all([
     supabase.from("projects").select("*"),

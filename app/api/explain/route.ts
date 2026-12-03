@@ -1,3 +1,4 @@
+import { WorkspaceAccessError } from "@/lib/supabase";
 import { buildDigest } from "@/lib/digest";
 import { createClaudeClient, explainProjectRisk } from "@/lib/claude";
 
@@ -14,7 +15,15 @@ export async function POST(req: Request) {
     return new Response("Missing projectId", { status: 400 });
   }
 
-  const digest = await buildDigest();
+  let digest;
+  try {
+    digest = await buildDigest();
+  } catch (error) {
+    if (error instanceof WorkspaceAccessError) {
+      return new Response(error.message, { status: error.status });
+    }
+    throw error;
+  }
   const project = digest.projects.find((p) => p.id === body.projectId);
 
   if (!project) {

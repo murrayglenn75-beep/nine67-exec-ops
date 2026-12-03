@@ -12,7 +12,7 @@ interface ClientRow {
 }
 
 export default async function ClientsPage() {
-  const supabase = createServerSupabaseClient();
+  const supabase = await createServerSupabaseClient();
 
   const [clientsRes, projectsRes, teamRes] = await Promise.all([
     supabase.from("clients").select("*"),

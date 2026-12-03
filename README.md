@@ -31,8 +31,8 @@ Ask: grounded chat that says not enough data to say when the schema cannot answe
 ## Running locally
 
 npm install
-Create .env.local with NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY, ANTHROPIC_API_KEY
-Run supabase/seed.sql in the Supabase SQL Editor
+Create .env.local with NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, ANTHROPIC_API_KEY
+For a disposable synthetic Supabase project only: run `supabase/seed.sql` once, then run `supabase/migrations/20261203080100_workspace_read_boundary.sql` and grant the chosen Auth user one workspace membership as described in [the staging checklist](docs/workspace-staging.md). The seed is destructive and must not be rerun against an upgraded or production database.
 npm run dev
 Visit http://localhost:3000
 

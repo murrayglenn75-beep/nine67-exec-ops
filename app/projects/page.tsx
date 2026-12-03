@@ -41,7 +41,7 @@ function formatParsedDate(date: Date): string {
 }
 
 export default async function ProjectsPage() {
-  const supabase = createServerSupabaseClient();
+  const supabase = await createServerSupabaseClient();
 
   const [projectsRes, teamRes, clientsRes] = await Promise.all([
     supabase.from("projects").select("*"),
