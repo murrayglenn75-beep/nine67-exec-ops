@@ -1,3 +1,4 @@
+import { WorkspaceAccessError } from "@/lib/supabase";
 import type Anthropic from "@anthropic-ai/sdk";
 import { buildDigest } from "@/lib/digest";
 import { createClaudeClient, streamAskResponse } from "@/lib/claude";
@@ -16,7 +17,15 @@ export async function POST(req: Request) {
     return new Response("Missing question", { status: 400 });
   }
 
-  const digest = await buildDigest();
+  let digest;
+  try {
+    digest = await buildDigest();
+  } catch (error) {
+    if (error instanceof WorkspaceAccessError) {
+      return new Response(error.message, { status: error.status });
+    }
+    throw error;
+  }
   const client = createClaudeClient();
 
   const history: Anthropic.MessageParam[] = (body.history ?? []).map((m) => ({

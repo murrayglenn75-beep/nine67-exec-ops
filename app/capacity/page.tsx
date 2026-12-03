@@ -5,7 +5,7 @@ import { FlagPill } from "@/app/components/FlagPill";
 export const dynamic = "force-dynamic";
 
 export default async function CapacityPage() {
-  const supabase = createServerSupabaseClient();
+  const supabase = await createServerSupabaseClient();
 
   const [teamRes, projectsRes] = await Promise.all([
     supabase.from("team").select("*"),
