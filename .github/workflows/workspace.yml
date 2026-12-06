@@ -55,7 +55,9 @@ jobs:
           supabase() { (cd "$project" && npx --yes supabase@2.116.0 "$@"); }
           supabase init
           trap 'supabase stop --no-backup' EXIT
-          supabase start
+          # Password-auth fixtures confirm email through the local admin API. The
+          # smoke only needs Postgres, Auth, REST and the API gateway.
+          supabase start -x mailpit,studio,postgres-meta,realtime,storage-api,imgproxy,edge-runtime,logflare,vector,supavisor
           set -a
           supabase status -o env > "$RUNNER_TEMP/signal-supabase.env"
           . "$RUNNER_TEMP/signal-supabase.env"
