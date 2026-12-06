@@ -62,7 +62,7 @@ export interface Digest {
 }
 
 export async function buildDigest(): Promise<Digest> {
-  const supabase = createServerSupabaseClient();
+  const supabase = await createServerSupabaseClient();
 
   const [projectsRes, teamRes, clientsRes, revenueRes] = await Promise.all([
     supabase.from("projects").select("*"),
